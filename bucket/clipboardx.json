@@ -1,0 +1,34 @@
+{
+    "version": "0.5.0",
+    "description": "Clipboard history manager and encrypted account vault",
+    "homepage": "https://github.com/GXSZone/ClipboardX",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/GXSZone/ClipboardX/releases/download/v0.5.0/clipboardx-windows-x86_64-portable.zip",
+            "hash": "e33326d294daeb60bfec3996244717529846ee7f6d5a1d735e58410b861b11d5"
+        }
+    },
+    "bin": "ClipboardX.exe",
+    "shortcuts": [
+        [
+            "ClipboardX.exe",
+            "ClipboardX"
+        ]
+    ],
+    "notes": [
+        "Turn off ClipboardX's background auto-update to let Scoop manage updates.",
+        "Prefer native Windows OCR. Avoid the optional RapidOCR installer until its mirrored Windows package has verified integrity."
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/GXSZone/ClipboardX/releases/download/v$version/clipboardx-windows-x86_64-portable.zip"
+            }
+        },
+        "hash": {
+            "mode": "github"
+        }
+    }
+}
