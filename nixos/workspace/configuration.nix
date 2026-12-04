@@ -1,11 +1,11 @@
-{ lib, pkgs, ... }:
+{ lib, modulesPath, pkgs, ... }:
 
 let
   version = lib.removeSuffix "\n" (builtins.readFile ./version);
 in
 {
   imports = [
-    "${pkgs.path}/nixos/modules/installer/cd-dvd/installation-cd-graphical-combined.nix"
+    (modulesPath + "/installer/cd-dvd/installation-cd-graphical-combined.nix")
   ];
 
   system.nixos = {
