@@ -2,6 +2,33 @@
 
 let
   version = lib.removeSuffix "\n" (builtins.readFile ./version);
+  flclash = pkgs.appimageTools.wrapType2 {
+    pname = "flclash";
+    version = "0.9.5";
+    src = pkgs.fetchurl {
+      url = "https://github.com/chen08209/FlClash/releases/download/v0.9.5/FlClash-0.9.5-linux-amd64.AppImage";
+      sha256 = "aea1c4b7646b3149512369347e80abd1a7f05e1a7340d13750a4984125a789ef";
+    };
+    extraInstallCommands = ''
+      mkdir -p "$out/share/applications"
+      cat > "$out/share/applications/flclash.desktop" <<'EOF'
+      [Desktop Entry]
+      Type=Application
+      Name=FlClash
+      Exec=flclash
+      Icon=network-workgroup
+      Terminal=false
+      Categories=Network;
+      EOF
+    '';
+    meta = {
+      description = "Graphical proxy client based on Clash";
+      homepage = "https://github.com/chen08209/FlClash";
+      license = lib.licenses.gpl3Only;
+      platforms = [ "x86_64-linux" ];
+      mainProgram = "flclash";
+    };
+  };
 in
 {
   imports = [
@@ -46,6 +73,7 @@ in
     fd
     fastfetch
     file
+    flclash
     fzf
     gh
     git-lfs
@@ -56,6 +84,7 @@ in
     lshw
     lm_sensors
     lsof
+    mihomo
     mtr
     mpv
     neovim
@@ -63,6 +92,7 @@ in
     nix-tree
     nixd
     nmap
+    opencode
     rclone
     ripgrep
     rsync
@@ -74,6 +104,7 @@ in
     pciutils
     nvme-cli
     yq-go
+    zed-editor
     zellij
     zoxide
   ];
