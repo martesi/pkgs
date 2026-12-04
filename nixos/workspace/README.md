@@ -13,10 +13,12 @@ hardware, or work from a temporary Linux desktop.
 - Bluetooth and audio support.
 - Firmware update support through fwupd.
 - Podman for temporary containers.
+- Native AppImage execution through `appimage-run` and `binfmt`, and
+  `nix-ld` for dynamically linked Linux binaries.
 - A browser, editors (including Zed), Nix development tools, OpenCode,
   network diagnostics, hardware diagnostics, and storage tools.
 - Mihomo and [FlClash](https://github.com/chen08209/FlClash/tree/v0.9.5)
-  (a checksum-pinned upstream AppImage wrapped for NixOS). Proxy tools are
+  (a checksum-pinned upstream AppImage). Proxy tools are
   installed but not configured or started by default.
 
 The image does not include host-specific settings, SSH keys, or credentials.
