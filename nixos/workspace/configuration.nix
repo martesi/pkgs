@@ -1,0 +1,115 @@
+{ lib, modulesPath, pkgs, ... }:
+
+let
+  version = lib.removeSuffix "\n" (builtins.readFile ./version);
+  flclash = pkgs.runCommand "flclash-0.9.5" {
+    src = pkgs.fetchurl {
+      url = "https://github.com/chen08209/FlClash/releases/download/v0.9.5/FlClash-0.9.5-linux-amd64.AppImage";
+      sha256 = "aea1c4b7646b3149512369347e80abd1a7f05e1a7340d13750a4984125a789ef";
+    };
+    meta = {
+      description = "Graphical proxy client based on Clash";
+      homepage = "https://github.com/chen08209/FlClash";
+      license = lib.licenses.gpl3Only;
+      platforms = [ "x86_64-linux" ];
+      mainProgram = "flclash";
+    };
+  } ''
+    install -Dm755 "$src" "$out/bin/flclash"
+    mkdir -p "$out/share/applications"
+    cat > "$out/share/applications/flclash.desktop" <<'EOF'
+    [Desktop Entry]
+    Type=Application
+    Name=FlClash
+    Exec=flclash
+    Icon=network-workgroup
+    Terminal=false
+    Categories=Network;
+    EOF
+  '';
+in
+{
+  imports = [
+    (modulesPath + "/installer/cd-dvd/installation-cd-graphical-combined.nix")
+  ];
+
+  system.nixos = {
+    distroName = "NixOS Workspace";
+    label = version;
+  };
+
+  image.baseName = lib.mkForce "nixos-workspace-${version}-${pkgs.stdenv.hostPlatform.system}";
+  isoImage.volumeID = "NIXOS_WS_2611_1";
+
+  # The official installation base enables broad device detection and
+  # redistributable firmware. Keep these settings explicit at this layer.
+  hardware.enableAllHardware = true;
+  hardware.enableRedistributableFirmware = true;
+  hardware.bluetooth.enable = true;
+
+  services.blueman.enable = true;
+  services.fwupd.enable = true;
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    alsa.support32Bit = true;
+    pulse.enable = true;
+  };
+
+  virtualisation.podman.enable = true;
+
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
+  };
+  programs.nix-ld.enable = true;
+
+  # The official graphical image already provides Firefox, GParted,
+  # GNOME/Plasma, and the LTS/latest-kernel boot choices.
+  environment.systemPackages = with pkgs; [
+    aria2
+    bat
+    btop
+    direnv
+    dnsutils
+    dmidecode
+    eza
+    fd
+    fastfetch
+    file
+    flclash
+    fzf
+    gh
+    git-lfs
+    gnome-disk-utility
+    helix
+    iperf3
+    jq
+    lshw
+    lm_sensors
+    lsof
+    mihomo
+    mtr
+    mpv
+    neovim
+    nix-output-monitor
+    nix-tree
+    nixd
+    nmap
+    opencode
+    rclone
+    ripgrep
+    rsync
+    smartmontools
+    strace
+    tcpdump
+    tree
+    usbutils
+    pciutils
+    nvme-cli
+    yq-go
+    zed-editor
+    zellij
+    zoxide
+  ];
+}
