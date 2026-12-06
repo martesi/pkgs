@@ -81,7 +81,7 @@ in
         "com/github/libpinyin/ibus-libpinyin/libpinyin" = {
           double-pinyin = true;
           # ibus-libpinyin 1.16.6: ZGPY is index 3 in liststoreDoublePinyin.
-          double-pinyin-schema = 3;
+          double-pinyin-schema = lib.gvariant.mkInt32 3;
         };
         "org/gnome/desktop/input-sources".sources = [
           (lib.gvariant.mkTuple [ "xkb" "us" ])
