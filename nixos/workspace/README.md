@@ -14,7 +14,8 @@ hardware, or work from a temporary Linux desktop.
 - Firmware update support through fwupd.
 - Podman for temporary containers.
 - LocalSend for file transfers on the local network. Start it from the app menu.
-- IBus with Chinese Intelligent Pinyin and Noto Sans CJK fonts.
+- IBus with Ziguang Double Pinyin (紫光双拼) and Noto Sans CJK fonts.
+- KeePassXC and YubiKey Manager CLI (`ykman`), with PC/SC and USB rules.
 - Native AppImage execution through `appimage-run` and `binfmt`, and
   `nix-ld` for dynamically linked Linux binaries.
 - A browser, editors (including Zed), Nix development tools, OpenCode,
@@ -29,12 +30,12 @@ volume before shutdown.
 
 ## Chinese input
 
-- GNOME: open **Settings → Keyboard → Input Sources** and add **Chinese
-  (Intelligent Pinyin)**.
-- Plasma on Wayland: select **IBus Wayland** in **System Settings → Keyboard
-  → Virtual Keyboard**. Add **Chinese → Intelligent Pinyin** in `ibus-setup`.
+The live desktop starts with its English keyboard layout. Intelligent Pinyin
+is preconfigured to use Ziguang Double Pinyin (紫光双拼).
 
-The live desktop keeps its default language and keyboard layout.
+- GNOME: switch to **Chinese (Intelligent Pinyin)** with **Super+Space**.
+- Plasma on Wayland: switch input methods with **Super+Space** or use the
+  IBus tray icon and select **Intelligent Pinyin**.
 
 ## Build
 

@@ -1,4 +1,4 @@
-{ lib, modulesPath, pkgs, ... }:
+{ config, lib, modulesPath, pkgs, ... }:
 
 let
   version = lib.removeSuffix "\n" (builtins.readFile ./version);
@@ -69,8 +69,40 @@ in
   i18n.inputMethod = {
     enable = true;
     type = "ibus";
-    ibus.engines = [ pkgs.ibus-engines.libpinyin ];
+    ibus = {
+      engines = [ pkgs.ibus-engines.libpinyin ];
+      waylandFrontend = true;
+    };
   };
+
+  programs.dconf.profiles.user.databases = [
+    {
+      settings = {
+        "com/github/libpinyin/ibus-libpinyin/libpinyin" = {
+          double-pinyin = true;
+          # ibus-libpinyin 1.16.6: ZGPY is index 3 in liststoreDoublePinyin.
+          double-pinyin-schema = 3;
+        };
+        "org/gnome/desktop/input-sources".sources = [
+          (lib.gvariant.mkTuple [ "xkb" "us" ])
+          (lib.gvariant.mkTuple [ "ibus" "libpinyin" ])
+        ];
+        "org/freedesktop/ibus/general".preload-engines = [
+          "xkb:us::eng"
+          "libpinyin"
+        ];
+      };
+    }
+  ];
+
+  # Plasma launches IBus through KWin rather than XDG autostart.
+  environment.etc."xdg/kwinrc".text = ''
+    [Wayland]
+    InputMethod=${config.i18n.inputMethod.package}/share/applications/org.freedesktop.IBus.Panel.Wayland.Gtk3.desktop
+  '';
+
+  services.pcscd.enable = true;
+  services.udev.packages = [ pkgs.yubikey-personalization ];
 
   # The official graphical image already provides Firefox, GParted,
   # GNOME/Plasma, and the LTS/latest-kernel boot choices.
@@ -93,6 +125,7 @@ in
     helix
     iperf3
     jq
+    keepassxc
     lshw
     lm_sensors
     lsof
@@ -116,6 +149,7 @@ in
     pciutils
     nvme-cli
     yq-go
+    yubikey-manager
     zed-editor
     zellij
     zoxide
