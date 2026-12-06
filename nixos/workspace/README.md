@@ -13,6 +13,8 @@ hardware, or work from a temporary Linux desktop.
 - Bluetooth and audio support.
 - Firmware update support through fwupd.
 - Podman for temporary containers.
+- LocalSend for file transfers on the local network. Start it from the app menu.
+- IBus with Chinese Intelligent Pinyin and Noto Sans CJK fonts.
 - Native AppImage execution through `appimage-run` and `binfmt`, and
   `nix-ld` for dynamically linked Linux binaries.
 - A browser, editors (including Zed), Nix development tools, OpenCode,
@@ -24,6 +26,15 @@ hardware, or work from a temporary Linux desktop.
 The image does not include host-specific settings, SSH keys, or credentials.
 The live environment is disposable. Store work on an external or network
 volume before shutdown.
+
+## Chinese input
+
+- GNOME: open **Settings → Keyboard → Input Sources** and add **Chinese
+  (Intelligent Pinyin)**.
+- Plasma on Wayland: select **IBus Wayland** in **System Settings → Keyboard
+  → Virtual Keyboard**. Add **Chinese → Intelligent Pinyin** in `ibus-setup`.
+
+The live desktop keeps its default language and keyboard layout.
 
 ## Build
 

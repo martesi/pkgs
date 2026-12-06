@@ -64,6 +64,14 @@ in
   };
   programs.nix-ld.enable = true;
 
+  programs.localsend.enable = true;
+
+  i18n.inputMethod = {
+    enable = true;
+    type = "ibus";
+    ibus.engines = [ pkgs.ibus-engines.libpinyin ];
+  };
+
   # The official graphical image already provides Firefox, GParted,
   # GNOME/Plasma, and the LTS/latest-kernel boot choices.
   environment.systemPackages = with pkgs; [
