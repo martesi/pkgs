@@ -1,12 +1,12 @@
 {
-    "version": "0.28.0-dev",
+    "version": "0.29.0-dev",
     "description": "Incremental Helldivers 2 mod manager and deployer",
     "homepage": "https://github.com/pat-pat-patrick/hd2-mod-cli",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/pat-pat-patrick/hd2-mod-cli/releases/download/v0.28.0-dev/HD2.Mod.Quick.Deploy.exe",
-            "hash": "e8a13b4e50ca846ccde84ed57ba605e87f4abf89e8e664b35ca681d425c22697"
+            "url": "https://github.com/pat-pat-patrick/hd2-mod-cli/releases/download/v0.29.0-dev/HD2.Mod.Quick.Deploy.exe",
+            "hash": "23ba417adb7aa3d167d2a2a76a6789042c672a55085365c35f55623efaf366b3"
         }
     },
     "bin": "HD2.Mod.Quick.Deploy.exe",
