@@ -1,16 +1,16 @@
 {
-    "version": "2026.3.6.1",
+    "version": "2027.1.0.1",
     "description": "UniGetUI Classic - portable Windows package manager GUI",
     "homepage": "https://github.com/martesi/UniGetUI",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/martesi/UniGetUI/releases/download/v2026.3.6.1/UniGetUI.Installer.x64.exe",
-            "hash": "d45c8af89c3c8aa38140740cb1b6eeba1efceb381395f710463e8998363d43a9"
+            "url": "https://github.com/martesi/UniGetUI/releases/download/v2027.1.0.1/UniGetUI.Installer.x64.exe",
+            "hash": "2c0c8c8548de066e675a48d289185d25a143748a24349e0592a153890d75c325"
         },
         "arm64": {
-            "url": "https://github.com/martesi/UniGetUI/releases/download/v2026.3.6.1/UniGetUI.Installer.arm64.exe",
-            "hash": "3476174e6c038f30efb42ba5c1c423b5dab32c2bc2ccb8e3c3d4beaf4a9af5c0"
+            "url": "https://github.com/martesi/UniGetUI/releases/download/v2027.1.0.1/UniGetUI.Installer.arm64.exe",
+            "hash": "e72efe6da33059e24ba780ebd41ae0e3c46b57636241f84a8d7a408341f1f5f2"
         }
     },
     "installer": {
