@@ -2,7 +2,7 @@ ARG NIX_VERSION=2.36.0
 ARG AGENTDOCK_VERSION=v1.2.0
 
 FROM docker.io/nixos/nix:${NIX_VERSION} AS nix
-FROM docker.io/library/node:22.23.5-bookworm-slim AS patched-node
+FROM docker.io/library/node:22.24.0-bookworm-slim AS patched-node
 FROM ghcr.io/uvwt/agentdock:${AGENTDOCK_VERSION}
 ARG NIXPKGS_REV=f45c6f04c2f013f004bf94e284e95d72898d9393
 
