@@ -47,14 +47,14 @@ If updates stop, check the Dependency Dashboard and the
 
 ## Martesi Scoop bucket
 
-Scoop manifests for portable Windows tools used by the Martesi Helldivers 2
-tooling workflow, plus Argus.
+Scoop manifests for portable Windows tools.
 
 ## Install
 
 ```powershell
 scoop bucket add martesi https://github.com/martesi/pkgs
 scoop install martesi/argus
+scoop install martesi/age-plugin-yubikey
 scoop install martesi/hd2-mod-quick-deploy
 scoop install martesi/hd2-mod-setting-gui
 scoop install martesi/hd2-mod-migrator
