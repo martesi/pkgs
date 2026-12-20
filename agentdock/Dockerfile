@@ -9,7 +9,10 @@ ARG NIXPKGS_REV=f45c6f04c2f013f004bf94e284e95d72898d9393
 USER root
 # Replace the outdated Node runtime in the upstream AgentDock image.
 COPY --from=patched-node /usr/local/bin/node /usr/local/bin/node
-RUN /usr/local/bin/node --version
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libatomic1 \
+    && rm -rf /var/lib/apt/lists/* \
+    && /usr/local/bin/node -e '0'
 COPY --chown=agentdock:agentdock --from=nix /nix /nix
 RUN nix_bin="$(find /nix/store -path '*/bin/nix' -type f -print -quit)" \
     && test -n "$nix_bin" \
