@@ -1,24 +1,24 @@
 {
-    "version": "0.4.0",
+    "version": "0.4.1",
     "description": "Desktop mod manager",
     "homepage": "https://github.com/martesi/modkeeper",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/martesi/modkeeper/releases/download/v0.4.0/modkeeper-amd64-user-installer.exe",
-            "hash": "87dab306657a4296a3c542a51ecd96bff614b1a2794c016d0578389d22bffe97"
+            "url": "https://github.com/martesi/modkeeper/releases/download/v0.4.1/modkeeper-amd64.exe#/ModKeeper.exe",
+            "hash": "ed92bb54abed0781a539f4bb0187a97d3baaa3e441a9ed90da3b03298f61c1b5"
         },
         "arm64": {
-            "url": "https://github.com/martesi/modkeeper/releases/download/v0.4.0/modkeeper-arm64-user-installer.exe",
-            "hash": "14e32aad87a4a8b7f5bcb7d6f11720f333f2907e891999f20ccfa9acc8041053"
+            "url": "https://github.com/martesi/modkeeper/releases/download/v0.4.1/modkeeper-arm64.exe#/ModKeeper.exe",
+            "hash": "6c2f617fabd45a2b769c334bb5796e5c3a080c5c3d2b40ece0ba5bf1cca5ffd5"
         }
     },
-    "installer": {
-        "args": [
-            "/S",
-            "/D=$dir"
+    "shortcuts": [
+        [
+            "ModKeeper.exe",
+            "ModKeeper"
         ]
-    },
+    ],
     "checkver": {
         "github": "https://github.com/martesi/modkeeper",
         "regex": "v([\\d.]+)"
@@ -26,10 +26,10 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/martesi/modkeeper/releases/download/v$version/modkeeper-amd64-user-installer.exe"
+                "url": "https://github.com/martesi/modkeeper/releases/download/v$version/modkeeper-amd64.exe#/ModKeeper.exe"
             },
             "arm64": {
-                "url": "https://github.com/martesi/modkeeper/releases/download/v$version/modkeeper-arm64-user-installer.exe"
+                "url": "https://github.com/martesi/modkeeper/releases/download/v$version/modkeeper-arm64.exe#/ModKeeper.exe"
             }
         },
         "hash": {
