@@ -1,16 +1,16 @@
 {
-    "version": "0.4.2",
+    "version": "0.4.3",
     "description": "Desktop mod manager",
     "homepage": "https://github.com/martesi/modkeeper",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/martesi/modkeeper/releases/download/v0.4.2/modkeeper-amd64.exe#/ModKeeper.exe",
-            "hash": "3b990902dc97b7c2f78a1bc12badf6626c2021a378e19d2ef501ca94220c51af"
+            "url": "https://github.com/martesi/modkeeper/releases/download/v0.4.3/modkeeper-amd64.exe#/ModKeeper.exe",
+            "hash": "8d0fa568ce826cb47b061f66bace930d963c4f75894cea599c1730854834df15"
         },
         "arm64": {
-            "url": "https://github.com/martesi/modkeeper/releases/download/v0.4.2/modkeeper-arm64.exe#/ModKeeper.exe",
-            "hash": "8ead878053e374df2c0dfdf73fedf37aac11107ba767b65a80ac273d646db351"
+            "url": "https://github.com/martesi/modkeeper/releases/download/v0.4.3/modkeeper-arm64.exe#/ModKeeper.exe",
+            "hash": "c667447c8da3dac0818cc82e696a66a8ac0492c70d79502b7b3f70b7e009c872"
         }
     },
     "shortcuts": [
