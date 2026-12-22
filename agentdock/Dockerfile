@@ -1,5 +1,5 @@
 ARG NIX_VERSION=2.36.1
-ARG AGENTDOCK_VERSION=v1.2.0
+ARG AGENTDOCK_VERSION=v1.3.0
 
 FROM docker.io/nixos/nix:${NIX_VERSION} AS nix
 FROM docker.io/library/node:26.15.1-bookworm-slim AS patched-node
