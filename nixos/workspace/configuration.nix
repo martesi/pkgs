@@ -27,6 +27,28 @@ let
     Categories=Network;
     EOF
   '';
+  winc = let
+    pname = "winc";
+    version = "0.3.1030";
+    src = pkgs.fetchurl {
+      url = "https://github.com/DEEIX-AI/Winc/releases/download/v${version}/Winc-${version}-linux-x64.AppImage";
+      sha256 = "86aa46def0a4ec8c36ff4d3d8373cfdd22fea61ac9e1253ec86d2ec4ab9bd4e4";
+    };
+    appimageContents = pkgs.appimageTools.extract { inherit pname version src; };
+  in pkgs.appimageTools.wrapType2 {
+    inherit pname version src;
+    extraInstallCommands = ''
+      install -Dm644 ${appimageContents}/winc.desktop "$out/share/applications/winc.desktop"
+      install -Dm644 ${appimageContents}/winc.png "$out/share/icons/hicolor/256x256/apps/winc.png"
+    '';
+    meta = {
+      description = "Native code editor";
+      homepage = "https://winc.si/";
+      license = lib.licenses.gpl3Plus;
+      platforms = [ "x86_64-linux" ];
+      mainProgram = "winc";
+    };
+  };
 in
 {
   imports = [
@@ -150,7 +172,7 @@ in
     nvme-cli
     yq-go
     yubikey-manager
-    zed-editor
+    winc
     zellij
     zoxide
   ];
