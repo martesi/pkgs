@@ -18,7 +18,7 @@ hardware, or work from a temporary Linux desktop.
 - KeePassXC and YubiKey Manager CLI (`ykman`), with PC/SC and USB rules.
 - Native AppImage execution through `appimage-run` and `binfmt`, and
   `nix-ld` for dynamically linked Linux binaries.
-- A browser, editors (including Zed), Nix development tools, OpenCode,
+- A browser, editors (including Winc), Nix development tools, OpenCode,
   network diagnostics, hardware diagnostics, and storage tools.
 - Mihomo and [FlClash](https://github.com/chen08209/FlClash/tree/v0.9.5)
   (a checksum-pinned upstream AppImage). Proxy tools are
