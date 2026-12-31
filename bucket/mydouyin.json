@@ -1,16 +1,16 @@
 {
-    "version": "0.3.46",
+    "version": "0.3.47",
     "description": "Native desktop client for Douyin and Hongguo Short Drama",
     "homepage": "https://github.com/margbug01/MyDouyin",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/margbug01/MyDouyin/releases/download/v0.3.46/mydouyin-0.3.46-windows-amd64.tar.gz",
-            "hash": "1b4fd86b3f3926e7d2271d67c36cc841888c2abe27d7294dbf34c0c6cc1abbc3"
+            "url": "https://github.com/margbug01/MyDouyin/releases/download/v0.3.47/mydouyin-0.3.47-windows-amd64.tar.gz",
+            "hash": "20a734bd7bb8125d6cc5ff41a5ad57770c13a7bd27d381b8a2f55c5ae4adca08"
         },
         "arm64": {
-            "url": "https://github.com/margbug01/MyDouyin/releases/download/v0.3.46/mydouyin-0.3.46-windows-arm64.tar.gz",
-            "hash": "75e4f628efcab123db82aa0e887f213466d7d2a69c893781e74924a89a51dfa6"
+            "url": "https://github.com/margbug01/MyDouyin/releases/download/v0.3.47/mydouyin-0.3.47-windows-arm64.tar.gz",
+            "hash": "8c5736158ab942729714a3c12659f80a4dea6efb3d150826de18ba4fea80cbc5"
         }
     },
     "bin": "MyDouyin.exe",
